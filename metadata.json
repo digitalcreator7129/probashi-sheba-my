@@ -1,0 +1,6 @@
+{
+  "name": "Probashi Sheba MY",
+  "description": "Informational utility portal for Bangladeshi expatriates in Malaysia featuring an MYR-to-BDT converter, official visa/CIDB/FOMEMA/passport check guides, and emergency contacts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
