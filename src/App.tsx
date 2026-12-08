@@ -15,7 +15,6 @@ import {
   Languages,
   MapPin,
   PhoneCall,
-  ShieldCheck,
 } from 'lucide-react';
 import {AirlineLogo} from './components/AirlineLogo';
 import {CardBackgroundLayer} from './components/CardBackdropArt';
@@ -156,10 +155,18 @@ export default function App() {
           <button
             type="button"
             onClick={() => switchTab('home')}
-            className="font-display text-base sm:text-xl font-bold tracking-tight text-[#083326] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3B2B] rounded-lg"
+            className="inline-flex items-center gap-2 font-display text-base sm:text-xl font-bold tracking-tight text-[#083326] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3B2B] rounded-lg"
           >
-            {isBn ? 'প্রবাসী সেবা' : 'Probashi Sheba'}{' '}
-            <span className="text-[#B8860B]">MY</span>
+            <img
+              src="/assets/aistudio/20261208_195536_3289c6d8.png"
+              alt="Probashi Sheba MY logo"
+              referrerPolicy="no-referrer"
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl object-contain shrink-0"
+            />
+            <span>
+              {isBn ? 'প্রবাসী সেবা' : 'Probashi Sheba'}{' '}
+              <span className="text-[#B8860B]">MY</span>
+            </span>
           </button>
 
           {/* Desktop Navigation Links */}
@@ -840,8 +847,13 @@ export default function App() {
             <div className="relative overflow-hidden bg-white rounded-3xl p-6 sm:p-8 border border-[#0B3B2B]/12 card-3d-static [--card-lip:#0B3B2B] space-y-5">
               <CardBackgroundLayer backdropType="embassy" />
               <div className="relative z-10 flex items-start gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-[#083326] text-[#F5C451] icon-3d flex items-center justify-center shrink-0">
-                  <ShieldCheck className="w-6 h-6" />
+                <div className="w-12 h-12 rounded-2xl overflow-hidden bg-white icon-3d flex items-center justify-center shrink-0">
+                  <img
+                    src="/assets/aistudio/20261208_195536_3289c6d8.png"
+                    alt="Probashi Sheba MY logo"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-contain"
+                  />
                 </div>
                 <div>
                   <h1 id="about-page-heading" className="text-2xl font-bold text-[#0E241C]">
