@@ -25,8 +25,16 @@
       href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script>
+      try {
+        var t = localStorage.getItem('probashi_sheba_theme');
+        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    </script>
   </head>
-  <body class="bg-[#F5F7F5] text-[#0E241C] antialiased selection:bg-[#0B3B2B] selection:text-[#F5C451]">
+  <body class="bg-[#F5F7F5] text-[#0E241C] dark:bg-[#04140E] dark:text-[#E7F2EC] antialiased selection:bg-[#0B3B2B] selection:text-[#F5C451] transition-colors">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

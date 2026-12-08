@@ -178,14 +178,14 @@ export function CardBackdropSvg({type}: {type: BackdropType}) {
           viewBox="0 0 360 160"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          className="absolute right-0 top-0 h-full w-64 sm:w-80 pointer-events-none opacity-25"
+          className="absolute right-0 top-0 h-full w-64 sm:w-80 pointer-events-none opacity-25 dark:opacity-30 text-[#083326] dark:text-emerald-300"
           aria-hidden="true"
         >
-          <circle cx="290" cy="48" r="56" stroke="#0B3B2B" strokeOpacity="0.18" strokeWidth="1.5" strokeDasharray="6 5" />
-          <circle cx="290" cy="48" r="36" fill="#F5C451" fillOpacity="0.22" stroke="#B8860B" strokeOpacity="0.35" strokeWidth="1.5" />
+          <circle cx="290" cy="48" r="56" stroke="currentColor" strokeOpacity="0.22" strokeWidth="1.5" strokeDasharray="6 5" />
+          <circle cx="290" cy="48" r="36" fill="#F5C451" fillOpacity="0.22" stroke="#B8860B" strokeOpacity="0.4" strokeWidth="1.5" />
           <path
             d="M276 58V38H292C296 38 299 41 299 45C299 49 296 52 292 52H276M289 52L299 60"
-            stroke="#083326"
+            stroke="currentColor"
             strokeOpacity="0.45"
             strokeWidth="2.5"
             strokeLinecap="round"
@@ -193,8 +193,8 @@ export function CardBackdropSvg({type}: {type: BackdropType}) {
           />
           <path
             d="M170 132C205 110 245 104 330 112"
-            stroke="#059669"
-            strokeOpacity="0.25"
+            stroke="#10B981"
+            strokeOpacity="0.3"
             strokeWidth="2"
             strokeLinecap="round"
           />
@@ -250,11 +250,11 @@ export function CardBackdropSvg({type}: {type: BackdropType}) {
           viewBox="0 0 240 140"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          className="absolute right-0 top-0 h-full w-48 pointer-events-none opacity-25"
+          className="absolute right-0 top-0 h-full w-48 pointer-events-none opacity-25 dark:opacity-30 text-[#083326] dark:text-emerald-300"
           aria-hidden="true"
         >
-          <rect x="136" y="18" width="76" height="98" rx="10" stroke="#083326" strokeOpacity="0.25" strokeWidth="2" />
-          <path d="M154 44H194M154 64H194M154 84H182" stroke="#083326" strokeOpacity="0.25" strokeWidth="3" strokeLinecap="round" />
+          <rect x="136" y="18" width="76" height="98" rx="10" stroke="currentColor" strokeOpacity="0.25" strokeWidth="2" />
+          <path d="M154 44H194M154 64H194M154 84H182" stroke="currentColor" strokeOpacity="0.25" strokeWidth="3" strokeLinecap="round" />
         </svg>
       );
 
@@ -294,7 +294,7 @@ export function CardBackgroundLayer({
           alt=""
           loading="lazy"
           referrerPolicy="no-referrer"
-          className={`w-full h-full ${imgClassName} opacity-50 transition-transform duration-300 group-hover:scale-105`}
+          className={`w-full h-full ${imgClassName} opacity-50 dark:opacity-35 transition-transform duration-300 group-hover:scale-105`}
         />
       )}
       {bgScrim && <div className={`absolute inset-0 ${bgScrim}`} />}

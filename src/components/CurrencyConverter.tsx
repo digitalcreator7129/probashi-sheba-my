@@ -214,23 +214,23 @@ export function CurrencyConverter({lang}: CurrencyConverterProps) {
   return (
     <section
       aria-label="MYR to BDT Currency Converter"
-      className="relative overflow-hidden rounded-2xl bg-white border border-[#0B3B2B]/25 [--card-lip:#0B3B2B] card-3d-static p-3.5 sm:p-4"
+      className="relative overflow-hidden rounded-2xl bg-white dark:bg-[#082017] border border-[#0B3B2B]/25 dark:border-emerald-500/25 [--card-lip:#0B3B2B] dark:[--card-lip:#020D08] card-3d-static p-3.5 sm:p-4"
     >
       <CardBackgroundLayer backdropType="currency" />
       <div className="relative z-10 space-y-3">
       {/* Compact Header & Live Remittance Rate Metadata */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 min-w-0">
-          <h2 className="text-sm sm:text-base font-bold text-[#0E241C] truncate">
+          <h2 className="text-sm sm:text-base font-bold text-[#0E241C] dark:text-[#E7F2EC] truncate">
             {isBn ? 'টাকার রেট ও কনভার্টার' : 'MYR to BDT Converter'}
           </h2>
-          <span className="text-xs text-slate-400" aria-hidden="true">
+          <span className="text-xs text-slate-400 dark:text-slate-500" aria-hidden="true">
             ·
           </span>
-          <span className="font-mono text-xs font-semibold tabular-nums text-[#083326] whitespace-nowrap">
+          <span className="font-mono text-xs font-semibold tabular-nums text-[#083326] dark:text-emerald-300 whitespace-nowrap">
             1 RM = {effectiveRate.toFixed(2)} ৳
           </span>
-          <span className="text-[11px] text-slate-500 whitespace-nowrap">
+          <span className="text-[11px] text-slate-500 dark:text-slate-400 whitespace-nowrap">
             {rateMode === 'auto'
               ? isLoadingRate
                 ? isBn
@@ -254,7 +254,7 @@ export function CurrencyConverter({lang}: CurrencyConverterProps) {
             disabled={isLoadingRate}
             aria-label={isBn ? 'লাইভ রেট রিফ্রেশ করুন' : 'Refresh live rate'}
             title={isBn ? 'লাইভ রেমিট্যান্স রেট আপডেট করুন' : 'Update live remittance rate'}
-            className="min-h-[36px] min-w-[36px] px-2 py-1 rounded-lg bg-[#F4F7F5] hover:bg-[#E7EFEA] border border-[#0B3B2B]/12 text-[#083326] flex items-center justify-center cursor-pointer transition-colors disabled:opacity-60"
+            className="min-h-[36px] min-w-[36px] px-2 py-1 rounded-lg bg-[#F4F7F5] hover:bg-[#E7EFEA] dark:bg-[#0D2E22] dark:hover:bg-[#133D2E] border border-[#0B3B2B]/12 dark:border-emerald-500/25 text-[#083326] dark:text-emerald-300 flex items-center justify-center cursor-pointer transition-colors disabled:opacity-60"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isLoadingRate ? 'animate-spin' : ''}`} />
           </button>
@@ -263,9 +263,9 @@ export function CurrencyConverter({lang}: CurrencyConverterProps) {
             type="button"
             onClick={() => setIsReversed((prev) => !prev)}
             aria-label="Swap MYR and BDT"
-            className="min-h-[36px] px-2.5 py-1 rounded-lg bg-[#F4F7F5] hover:bg-[#E7EFEA] border border-[#0B3B2B]/12 text-[11px] font-semibold text-[#083326] flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+            className="min-h-[36px] px-2.5 py-1 rounded-lg bg-[#F4F7F5] hover:bg-[#E7EFEA] dark:bg-[#0D2E22] dark:hover:bg-[#133D2E] border border-[#0B3B2B]/12 dark:border-emerald-500/25 text-[11px] font-semibold text-[#083326] dark:text-emerald-200 flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
           >
-            <ArrowLeftRight className="w-3 h-3 text-[#B8860B] shrink-0" />
+            <ArrowLeftRight className="w-3 h-3 text-[#B8860B] dark:text-[#F5C451] shrink-0" />
             <span>{isReversed ? 'BDT → MYR' : 'MYR → BDT'}</span>
           </button>
 
@@ -275,7 +275,7 @@ export function CurrencyConverter({lang}: CurrencyConverterProps) {
               setRateDraft(rate.toFixed(2));
               setIsEditingRate((prev) => !prev);
             }}
-            className="min-h-[36px] px-2.5 py-1 rounded-lg bg-[#083326] hover:bg-[#0B4534] text-[11px] font-semibold text-[#F5C451] flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+            className="min-h-[36px] px-2.5 py-1 rounded-lg bg-[#083326] hover:bg-[#0B4534] dark:bg-emerald-800 dark:hover:bg-emerald-700 text-[11px] font-semibold text-[#F5C451] flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
           >
             <Pencil className="w-3 h-3 shrink-0" />
             <span>{isBn ? 'রেট' : 'Rate'}</span>
@@ -287,9 +287,9 @@ export function CurrencyConverter({lang}: CurrencyConverterProps) {
       {isEditingRate && (
         <form
           onSubmit={handleSaveCustomRate}
-          className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#F4F8F5] border border-[#0B3B2B]/15 px-3 py-2"
+          className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#F4F8F5] dark:bg-[#0D2B20] border border-[#0B3B2B]/15 dark:border-emerald-500/25 px-3 py-2"
         >
-          <label className="flex items-center gap-2 text-xs font-medium text-[#0E241C]">
+          <label className="flex items-center gap-2 text-xs font-medium text-[#0E241C] dark:text-[#E7F2EC]">
             <span>1 MYR =</span>
             <input
               type="number"
@@ -299,7 +299,7 @@ export function CurrencyConverter({lang}: CurrencyConverterProps) {
               value={rateDraft}
               onChange={(e) => setRateDraft(e.target.value)}
               aria-label="Custom MYR to BDT exchange rate"
-              className="w-20 h-9 px-2 rounded-lg bg-white border border-[#0B3B2B]/30 focus:border-[#083326] text-sm font-mono font-bold tabular-nums text-[#0E241C] focus:outline-none"
+              className="w-20 h-9 px-2 rounded-lg bg-white dark:bg-[#061811] border border-[#0B3B2B]/30 dark:border-emerald-500/35 focus:border-[#083326] dark:focus:border-emerald-400 text-sm font-mono font-bold tabular-nums text-[#0E241C] dark:text-[#E7F2EC] focus:outline-none"
               autoFocus
             />
             <span>BDT</span>
@@ -308,7 +308,7 @@ export function CurrencyConverter({lang}: CurrencyConverterProps) {
           <div className="flex items-center gap-1.5 ml-auto">
             <button
               type="submit"
-              className="min-h-[36px] px-3 py-1 rounded-lg bg-[#083326] text-[#F5C451] text-xs font-semibold flex items-center gap-1 whitespace-nowrap cursor-pointer hover:bg-[#0B4534]"
+              className="min-h-[36px] px-3 py-1 rounded-lg bg-[#083326] dark:bg-emerald-700 text-[#F5C451] text-xs font-semibold flex items-center gap-1 whitespace-nowrap cursor-pointer hover:bg-[#0B4534] dark:hover:bg-emerald-600"
             >
               <Check className="w-3.5 h-3.5" />
               <span>{isBn ? 'সেভ' : 'Save'}</span>
@@ -316,7 +316,7 @@ export function CurrencyConverter({lang}: CurrencyConverterProps) {
             <button
               type="button"
               onClick={handleRestoreAutoRate}
-              className="min-h-[36px] px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[#083326] text-xs font-medium flex items-center gap-1 whitespace-nowrap cursor-pointer hover:bg-slate-100"
+              className="min-h-[36px] px-2.5 py-1 rounded-lg bg-white dark:bg-[#082017] border border-slate-200 dark:border-emerald-500/25 text-[#083326] dark:text-emerald-200 text-xs font-medium flex items-center gap-1 whitespace-nowrap cursor-pointer hover:bg-slate-100 dark:hover:bg-[#0D2E22]"
             >
               <RotateCcw className="w-3 h-3" />
               <span>{isBn ? 'অটো রেট' : 'Auto Live'}</span>
@@ -328,8 +328,8 @@ export function CurrencyConverter({lang}: CurrencyConverterProps) {
       {/* Compact Input -> Output & Presets + 2.5% BD Remittance Incentive */}
       <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center">
         <div className="md:col-span-7 grid grid-cols-2 gap-2.5">
-          <label className="flex items-center gap-2 bg-[#F6F8F6] border border-[#0B3B2B]/15 focus-within:border-[#083326] rounded-xl px-3 h-11 transition-colors">
-            <span className="font-mono text-xs font-bold text-[#083326] shrink-0">
+          <label className="flex items-center gap-2 bg-[#F6F8F6] dark:bg-[#051811] border border-[#0B3B2B]/15 dark:border-emerald-500/25 focus-within:border-[#083326] dark:focus-within:border-emerald-400 rounded-xl px-3 h-11 transition-colors">
+            <span className="font-mono text-xs font-bold text-[#083326] dark:text-emerald-300 shrink-0">
               {isReversed ? '৳' : 'RM'}
             </span>
             <input
@@ -341,11 +341,11 @@ export function CurrencyConverter({lang}: CurrencyConverterProps) {
               onChange={(e) => setAmountInput(e.target.value)}
               placeholder="0"
               aria-label={isReversed ? 'Amount in BDT' : 'Amount in MYR'}
-              className="w-full bg-transparent text-base sm:text-lg font-mono font-bold tabular-nums text-[#0E241C] placeholder:text-slate-400 focus:outline-none"
+              className="w-full bg-transparent text-base sm:text-lg font-mono font-bold tabular-nums text-[#0E241C] dark:text-[#E7F2EC] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none"
             />
           </label>
 
-          <div className="flex items-center justify-between gap-1.5 bg-[#083326] rounded-xl px-3 h-11 text-white overflow-hidden">
+          <div className="flex items-center justify-between gap-1.5 bg-[#083326] dark:bg-[#0D3B2B] dark:border dark:border-emerald-400/25 rounded-xl px-3 h-11 text-white overflow-hidden">
             <span className="font-mono text-xs font-bold text-[#F5C451] shrink-0">
               {isReversed ? 'RM' : '৳'}
             </span>
@@ -363,8 +363,8 @@ export function CurrencyConverter({lang}: CurrencyConverterProps) {
               onClick={() => setAmountInput(String(preset))}
               className={`flex-1 min-h-[36px] px-2 py-1 rounded-lg text-[11px] font-mono font-semibold tabular-nums transition-colors whitespace-nowrap cursor-pointer ${
                 amountInput === String(preset)
-                  ? 'bg-[#083326] text-[#F5C451]'
-                  : 'bg-[#F2F5F3] text-slate-700 hover:bg-[#E4EBE6]'
+                  ? 'bg-[#083326] dark:bg-emerald-700 text-[#F5C451]'
+                  : 'bg-[#F2F5F3] dark:bg-[#0D2E22] text-slate-700 dark:text-emerald-100 hover:bg-[#E4EBE6] dark:hover:bg-[#133D2E]'
               }`}
             >
               {isReversed ? `৳${preset / 1000}k` : `RM ${preset}`}
@@ -382,8 +382,8 @@ export function CurrencyConverter({lang}: CurrencyConverterProps) {
             }
             className={`min-h-[36px] px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer border ${
               withIncentive
-                ? 'bg-[#FEF3C7] border-[#D97706] text-[#92400E]'
-                : 'bg-[#F2F5F3] border-transparent text-slate-700 hover:bg-[#E4EBE6]'
+                ? 'bg-[#FEF3C7] border-[#D97706] text-[#92400E] dark:bg-amber-900/50 dark:border-amber-400/60 dark:text-amber-200'
+                : 'bg-[#F2F5F3] border-transparent text-slate-700 hover:bg-[#E4EBE6] dark:bg-[#0D2E22] dark:text-emerald-100 dark:hover:bg-[#133D2E]'
             }`}
           >
             {isBn ? '+২.৫% প্রণোদনা' : '+2.5% Bonus'}
